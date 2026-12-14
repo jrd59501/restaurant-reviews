@@ -1,5 +1,5 @@
 <% if review.errors.any? %>
-  <ul>
+  <ul role="alert">
     <% review.errors.full_messages.each do |message| %>
       <li><%= message %></li>
     <% end %>
@@ -13,7 +13,7 @@
   </p>
   <p>
     <%= form.label :body, "Review" %><br>
-    <%= form.text_area :body, rows: 5 %>
+    <%= form.text_area :body, rows: 5, maxlength: 2000 %>
   </p>
   <%= form.submit %>
 <% end %>

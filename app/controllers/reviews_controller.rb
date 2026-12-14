@@ -1,6 +1,7 @@
 class ReviewsController < ApplicationController
   before_action :set_restaurant
   before_action :set_review, only: [:edit, :update, :destroy]
+  rate_limit to: 20, within: 1.minute, only: [:create, :update]
 
   def new
     @review = @restaurant.reviews.new
@@ -39,6 +40,7 @@ class ReviewsController < ApplicationController
     @restaurant = Restaurant.find(params[:restaurant_id])
   end
 
+  # Only finds reviews that belong to the logged in user
   def set_review
     @review = Current.user.reviews.find(params[:id])
   end

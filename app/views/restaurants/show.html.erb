@@ -1,32 +1,50 @@
 <% if notice %>
-  <p><%= notice %></p>
+  <p class="notice" role="status"><%= notice %></p>
 <% end %>
 
-<%= link_to "All restaurants", restaurants_path %>
+<%= link_to "← All restaurants", restaurants_path, class: "back" %>
 
-<h1><%= @restaurant.name %></h1>
-<p><%= @restaurant.cuisine %></p>
-<p><%= @restaurant.description %></p>
-
-<h2>Reviews</h2>
-
-<% if authenticated? %>
-  <%= link_to "Write a review", new_restaurant_review_path(@restaurant) %>
-<% else %>
-  <%= link_to "Log in to write a review", new_session_path %>
+<% if @restaurant.image.present? %>
+  <%= image_tag @restaurant.image, alt: @restaurant.name, class: "hero" %>
 <% end %>
+
+<div class="header">
+  <h1><%= @restaurant.name %></h1>
+  <p class="muted"><%= @restaurant.cuisine %></p>
+  <% if @restaurant.average_rating %>
+    <p class="rating">
+      <span class="stars"><%= stars(@restaurant.average_rating) %></span>
+      <span class="muted"><%= @restaurant.average_rating %> · <%= pluralize(@reviews.size, "review") %></span>
+    </p>
+  <% end %>
+  <p><%= @restaurant.description %></p>
+</div>
+
+<div class="section-head">
+  <h2>Reviews</h2>
+  <% if authenticated? %>
+    <%= link_to "Write a review", new_restaurant_review_path(@restaurant), class: "button" %>
+  <% else %>
+    <%= link_to "Log in to review", new_session_path, class: "button secondary" %>
+  <% end %>
+</div>
 
 <% if @reviews.empty? %>
-  <p>No reviews yet.</p>
+  <p class="empty">No reviews yet.</p>
 <% else %>
   <% @reviews.each do |review| %>
-    <div>
-      <p><strong><%= review.rating %>/5</strong> by <%= review.user.email_address %></p>
+    <div class="review">
+      <div class="review-top">
+        <span class="stars"><%= stars(review.rating) %></span>
+        <span class="muted"><%= review.user.email_address.split("@").first %> · <%= time_ago_in_words(review.created_at) %> ago</span>
+      </div>
       <p><%= review.body %></p>
 
       <% if authenticated? && review.user == Current.user %>
-        <%= link_to "Edit", edit_restaurant_review_path(@restaurant, review) %>
-        <%= button_to "Delete", restaurant_review_path(@restaurant, review), method: :delete %>
+        <div class="actions">
+          <%= link_to "Edit", edit_restaurant_review_path(@restaurant, review) %>
+          <%= button_to "Delete", restaurant_review_path(@restaurant, review), method: :delete, class: "danger", data: { turbo_confirm: "Delete this review?" } %>
+        </div>
       <% end %>
     </div>
   <% end %>

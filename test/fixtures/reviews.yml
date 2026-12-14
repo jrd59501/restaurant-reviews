@@ -1,13 +1,12 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
+# Review "one" belongs to user one, review "two" belongs to user two
 one:
   restaurant: one
   user: one
-  rating: 1
-  body: MyText
+  rating: 5
+  body: Great brisket.
 
 two:
   restaurant: two
   user: two
-  rating: 1
-  body: MyText
+  rating: 4
+  body: Good pizza.

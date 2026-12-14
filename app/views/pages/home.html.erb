@@ -1,0 +1,55 @@
+<section class="hero">
+  <div class="hero-text">
+    <h1>Find your next favorite meal.</h1>
+    <p class="hero-stats"><%= pluralize(@restaurant_count, "restaurant") %> · <%= pluralize(@review_count, "review") %></p>
+    <div class="hero-actions">
+      <%= link_to "Browse restaurants", restaurants_path, class: "button accent" %>
+      <% unless authenticated? %>
+        <%= link_to "Create an account", new_registration_path, class: "button ghost" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mosaic">
+    <% @mosaic.each do |restaurant| %>
+      <%= link_to restaurant do %>
+        <%= image_tag restaurant.image, alt: restaurant.name %>
+      <% end %>
+    <% end %>
+  </div>
+</section>
+
+<section class="home-section">
+  <div class="section-title">
+    <h2>Top rated</h2>
+    <%= link_to "See all →", restaurants_path %>
+  </div>
+  <div class="grid">
+    <%= render partial: "restaurants/card", collection: @top_rated, as: :restaurant %>
+  </div>
+</section>
+
+<% if @latest_reviews.any? %>
+  <section class="home-section">
+    <div class="section-title">
+      <h2>Latest reviews</h2>
+    </div>
+    <div class="review-grid">
+      <% @latest_reviews.each do |review| %>
+        <%= link_to review.restaurant, class: "review-card" do %>
+          <div class="review-card-top">
+            <% if review.restaurant.image.present? %>
+              <%= image_tag review.restaurant.image, alt: "", class: "thumb" %>
+            <% end %>
+            <div>
+              <strong><%= review.restaurant.name %></strong>
+              <span class="stars"><%= stars(review.rating) %></span>
+            </div>
+          </div>
+          <p><%= truncate(review.body, length: 140) %></p>
+          <p class="muted small"><%= review.user.email_address.split("@").first %> · <%= time_ago_in_words(review.created_at) %> ago</p>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

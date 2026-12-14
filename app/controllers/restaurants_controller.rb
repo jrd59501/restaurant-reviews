@@ -2,7 +2,7 @@ class RestaurantsController < ApplicationController
   allow_unauthenticated_access only: [:index, :show]
 
   def index
-    @restaurants = Restaurant.order(:name)
+    @restaurants = Restaurant.includes(:reviews).order(:name)
   end
 
   def show

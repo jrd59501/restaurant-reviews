@@ -1,3 +1,4 @@
+# Test users. Both use the password "password"
 <% password_digest = BCrypt::Password.create("password") %>
 
 one:

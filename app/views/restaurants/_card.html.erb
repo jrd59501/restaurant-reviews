@@ -1,0 +1,17 @@
+<%= link_to restaurant, class: "card" do %>
+  <% if restaurant.image.present? %>
+    <%= image_tag restaurant.image, alt: restaurant.name, class: "card-image" %>
+  <% end %>
+  <div class="card-body">
+    <h3><%= restaurant.name %></h3>
+    <p class="muted"><%= restaurant.cuisine %></p>
+    <p class="rating">
+      <% if restaurant.average_rating %>
+        <span class="stars"><%= stars(restaurant.average_rating) %></span>
+        <span class="muted"><%= restaurant.average_rating %> · <%= pluralize(restaurant.reviews.size, "review") %></span>
+      <% else %>
+        <span class="muted">No reviews yet</span>
+      <% end %>
+    </p>
+  </div>
+<% end %>

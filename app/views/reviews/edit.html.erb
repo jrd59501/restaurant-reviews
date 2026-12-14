@@ -1,5 +1,5 @@
-<h1>Edit your review of <%= @restaurant.name %></h1>
-
-<%= render "form", review: @review %>
-
-<%= link_to "Cancel", @restaurant %>
+<div class="form-page">
+  <%= link_to "← #{@restaurant.name}", @restaurant, class: "back" %>
+  <h1>Edit your review</h1>
+  <%= render "form", review: @review %>
+</div>

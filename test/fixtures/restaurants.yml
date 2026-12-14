@@ -1,11 +1,10 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
+# Test restaurants
 one:
-  name: MyString
-  cuisine: MyString
-  description: MyText
+  name: Test BBQ
+  cuisine: Barbecue
+  description: Smoked meats.
 
 two:
-  name: MyString
-  cuisine: MyString
-  description: MyText
+  name: Test Pizza
+  cuisine: Pizza
+  description: Wood fired pizza.
