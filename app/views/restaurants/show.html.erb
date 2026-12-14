@@ -1,0 +1,33 @@
+<% if notice %>
+  <p><%= notice %></p>
+<% end %>
+
+<%= link_to "All restaurants", restaurants_path %>
+
+<h1><%= @restaurant.name %></h1>
+<p><%= @restaurant.cuisine %></p>
+<p><%= @restaurant.description %></p>
+
+<h2>Reviews</h2>
+
+<% if authenticated? %>
+  <%= link_to "Write a review", new_restaurant_review_path(@restaurant) %>
+<% else %>
+  <%= link_to "Log in to write a review", new_session_path %>
+<% end %>
+
+<% if @reviews.empty? %>
+  <p>No reviews yet.</p>
+<% else %>
+  <% @reviews.each do |review| %>
+    <div>
+      <p><strong><%= review.rating %>/5</strong> by <%= review.user.email_address %></p>
+      <p><%= review.body %></p>
+
+      <% if authenticated? && review.user == Current.user %>
+        <%= link_to "Edit", edit_restaurant_review_path(@restaurant, review) %>
+        <%= button_to "Delete", restaurant_review_path(@restaurant, review), method: :delete %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

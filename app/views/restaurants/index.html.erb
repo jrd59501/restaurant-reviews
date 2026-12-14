@@ -1,0 +1,8 @@
+<h1>Restaurants</h1>
+
+<% @restaurants.each do |restaurant| %>
+  <div>
+    <h2><%= link_to restaurant.name, restaurant %></h2>
+    <p><%= restaurant.cuisine %></p>
+  </div>
+<% end %>
