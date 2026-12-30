@@ -67,4 +67,4 @@ end
 
 gem "hotwire-spark", "~> 0.1.13", group: :development
 
-gem "sqlite3", "~> 2.10"
+gem "sqlite3", "~> 2.12"
